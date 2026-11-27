@@ -40,7 +40,7 @@ ffmpeg -hide_banner -loglevel error -r 16 -i pipe:0 -codec copy -f mpegts - | \
 
 ## Announced VS actual famerate
 
-Although Pipe-Streamer isn't limited to video streaming, and isn't event affected by any erroneous framerate, a video player used for continuous display of the real-time video HTTP stream may introduce a growing delay if reading too slow, or get repeated freezes if reading too fast. As Pipe-Streamer is well suited for video streaming, small explanations about framerate correctness may be appropriate here.  
+Although Pipe-Streamer isn't limited to video streaming, and isn't even affected by any erroneous framerate, a video player used for continuous display of the real-time video HTTP stream may introduce a growing delay if reading too slow, or get repeated freezes if reading too fast. As Pipe-Streamer is well suited for video streaming, small explanations about framerate correctness may be appropriate here.  
 
 
 ### Actual framerate identification and correction
