@@ -47,9 +47,10 @@ Although Pipe-Streamer isn't limited to video streaming, and isn't event affecte
 
 When recording an MPEG-TS video HTTP stream for 1800 seconds, the resulting video file should be 1800 seconds long when launched into a video player, or checked with `ffprobe`.  
 
-		curl --max-time 1800 "http://127.0.0.1:8080" > test.m2t
-		ffprobe test.m2t
-
+```
+curl --max-time 1800 "http://127.0.0.1:8080" > test.m2t
+ffprobe test.m2t
+```
 Having 1805 seconds of video playback at 16 FPS after 1800 seconds of stream recording, means the real framerate is indeed 16 × (1805/1800) = ~16.044 FPS, which can also be written (1805×16)/1800 = 28880/1800.  
 
 When FFmpeg is used to process an unencapsulated stream, the `-r FRAMERATE` option can be used to set the corrected announced playback framerate. The `FRAMERATE` value can be `28880/1800` for example.  
@@ -93,18 +94,22 @@ Available options:
 
 The HTTP base64 basic authorization string is empty by default.  
 To ask connecting HTTP clients for an USERNAME and PASSWORD, you can use the following command to create the base64 expected authorization string of your choice:  
-
-		echo -n "USERNAME:PASSWORD" | base64
-
+```
+echo -n "USERNAME:PASSWORD" | base64
+```
 Please be aware that base64 isn't encryption. You can reverse base64 encoding using the following example:  
-
-		echo -n "VVNFUk5BTUU6UEFTU1dPUkQ=" | base64 -d
-
+```
+echo -n "VVNFUk5BTUU6UEFTU1dPUkQ=" | base64 -d
+```
 
 ## Basic example of keyboard input plaintext transmission
 
 This example runs an instance of Pipe-Streamer, to which standard input is user keyboard input. Listening on TCP/IP port 1664, and asks HTTP clients for credentials:  
-		./pipe-streamer --port=1664 --auth=VVNFUk5BTUU6UEFTU1dPUkQ=
+```
+./pipe-streamer --port=1664 --auth=VVNFUk5BTUU6UEFTU1dPUkQ=
+```
 
 The following `curl` command connects to Pipe-Streamer using HTTP, providing expected credentials, and directly prints the received data into the console:  
-		curl "http://USERNAME:PASSWORD@127.0.0.1:1664"
+```
+curl "http://USERNAME:PASSWORD@127.0.0.1:1664"
+```
