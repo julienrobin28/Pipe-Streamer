@@ -10,7 +10,7 @@ Basic HTTP authentication is supported. However, it doesn't encrypt anything on 
 
 ## License
 
-Pipe-Streamer is licensed under GNU GVLv3 license.  
+Pipe-Streamer is licensed under GNU GPLv3 license.  
 
 
 ## MPEG-TS video HTTP streaming examples
